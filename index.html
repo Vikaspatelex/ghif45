@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Proposal for Nidha — A 2025 Moment</title>
+  <meta name="description" content="A modern, unique proposal page for Nidha — built with HTML/CSS/JS. Responsive and romantic.">
+  <style>
+    /* Reset + Variables */
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg1: #0f1020;           /* deep navy */
+      --glow1: #ff66a3;         /* pink */
+      --glow2: #8b5cf6;         /* violet */
+      --accent: linear-gradient(90deg,var(--glow1),var(--glow2));
+      --card-bg: rgba(255,255,255,0.04);
+      --glass: rgba(255,255,255,0.05);
+      --text: #e9f0ff;
+      --muted: #c7d2f5;
+    }
+
+    html,body{height:100%;font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Arial; background: radial-gradient(800px 400px at 10% 10%, rgba(139,92,246,0.12), transparent), radial-gradient(900px 500px at 90% 90%, rgba(255,102,163,0.08), transparent), var(--bg1); color:var(--text);}
+
+    /* Layout */
+    .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:36px}
+    .card{width:min(1000px,96%);background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);border-radius:18px;padding:26px;display:grid;grid-template-columns:420px 1fr;gap:22px;align-items:center;backdrop-filter: blur(6px);box-shadow:0 18px 60px rgba(2,6,23,0.6)}
+
+    /* Left */
+    .left{background:linear-gradient(135deg, rgba(139,92,246,0.06), rgba(255,102,163,0.04));border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,0.03);display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;min-height:420px}
+    .cute-bubble{font-weight:700;font-size:16px;color:var(--muted)}
+    .scene{width:100%;max-width:360px}
+    .pill{background:var(--glass);padding:8px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.03);font-size:13px;color:var(--muted)}
+
+    /* Right */
+    h1{font-size:30px;letter-spacing:-0.4px;margin:0}
+    .accent-word{background:var(--accent);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+    .lead{color:var(--muted);margin-top:6px}
+    .proposal-text{margin-top:18px;color:#dfe9ff;line-height:1.6}
+
+    .cta-row{display:flex;gap:12px;align-items:center;margin-top:20px}
+    .btn{padding:12px 18px;border-radius:12px;border:0;cursor:pointer;font-weight:700;background:linear-gradient(90deg,var(--glow1),var(--glow2));color:white;box-shadow:0 10px 30px rgba(139,92,246,0.18);transition:transform .18s ease,box-shadow .18s ease}
+    .btn:active{transform:translateY(2px)}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text);padding:10px 14px;border-radius:10px}
+
+    .meta{display:flex;gap:10px;align-items:center;margin-top:12px}
+
+    .from{margin-top:16px;color:var(--muted);font-size:13px;text-align:right}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(2,6,23,0.6),rgba(2,6,23,0.9));z-index:80;opacity:0;pointer-events:none;transition:opacity .22s ease}
+    .modal.show{opacity:1;pointer-events:auto}
+    .modal-card{width:min(780px,94%);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:16px;padding:22px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 30px 70px rgba(2,6,23,0.7);}
+    .proposal-msg{font-size:18px;color:#f7fbff;line-height:1.6;white-space:pre-wrap}
+    .ring{width:120px;height:120px;border-radius:999px;border:6px solid rgba(255,255,255,0.06);display:grid;place-items:center;margin:12px auto;position:relative}
+
+    /* Confetti canvas */
+    canvas.confetti{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:70}
+
+    /* Responsive */
+    @media (max-width:880px){.card{grid-template-columns:1fr}.left{order:2}.from{text-align:center}}
+
+    /* Subtle sparkle */
+    .sparkle{position:relative}
+    .sparkle::before{content:'';position:absolute;right:-10px;top:-8px;width:10px;height:10px;border-radius:50%;background:linear-gradient(90deg,#fff,#ffd1ea);filter:blur(6px);opacity:.9;transform:translateY(-6px);animation:float 2.4s ease-in-out infinite}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+  </style>
+</head>
+<body>
+  <canvas class="confetti" id="confetti"></canvas>
+  <div class="wrap">
+    <div class="card" role="region" aria-label="Proposal card for Nidha">
+
+      <div class="left">
+        <div class="cute-bubble">For the one who makes my heart skip — <strong>Nidha</strong></div>
+
+        <!-- SVG scene (stylized couple with flowers) -->
+        <svg class="scene" viewBox="0 0 400 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cartoon couple giving flowers">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.95"/>
+              <stop offset="1" stop-color="#ff66a3" stop-opacity="0.95"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="400" height="360" rx="16" fill="url(#g1)" opacity="0.08"/>
+
+          <!-- boy -->
+          <g transform="translate(60,140)">
+            <circle cx="40" cy="-40" r="30" fill="#ffd8b6" />
+            <rect x="10" y="-10" width="60" height="72" rx="12" fill="#111827" opacity="0.95" />
+            <path d="M20 40 q20 18 60 0" fill="#ffb6d5" opacity="0.9"/>
+            <circle cx="48" cy="12" r="6" fill="#ff66a3"/>
+          </g>
+
+          <!-- girl -->
+          <g transform="translate(230,120)">
+            <circle cx="40" cy="-48" r="30" fill="#ffe8d6" />
+            <rect x="10" y="-6" width="60" height="86" rx="14" fill="#374151" opacity="0.95"/>
+            <path d="M25 46 q25 -18 50 0" fill="#fecdd3" opacity="0.95"/>
+            <!-- flowers -->
+            <g transform="translate(-18,6)">
+              <rect x="14" y="12" width="6" height="36" rx="3" fill="#065f46"/>
+              <circle cx="17" cy="8" r="8" fill="#fff"/>
+              <circle cx="28" cy="6" r="6" fill="#ff66a3"/>
+            </g>
+          </g>
+
+          <!-- floating heart -->
+          <g>
+            <path d="M200 30 q8 -20 30 -10 q22 -10 30 10 q8 20 -30 52 q-38 -32 -30 -52z" fill="#ff66a3" opacity="0.12" transform="scale(.5) translate(200,40)">
+              <animate attributeName="opacity" values="0.08;0.32;0.08" dur="3s" repeatCount="indefinite"/>
+            </path>
+          </g>
+        </svg>
+
+        <div class="pill">Unique moment · 2025 style</div>
+        <div class="pill">Responsive · Mobile friendly</div>
+      </div>
+
+      <div class="right">
+        <h1 class="sparkle">Nidha, kya tum <span class="accent-word">haan</span> kehti ho?</h1>
+        <div class="lead">Aaj ka din, ek naya chapter — modern, cinematic aur dil se.</div>
+
+        <p class="proposal-text">Maine yeh digital pal tumhare liye banaya hai — simple, heartfelt aur yaadgar. Jab tum ready ho, "Open Proposal" pe click karo. (Mobile pe bhi full compatible.)</p>
+
+        <div class="cta-row">
+          <button class="btn" id="openBtn">Open Proposal ❤️</button>
+          <button class="ghost" id="previewBtn">Read a line</button>
+        </div>
+
+        <div class="meta" aria-hidden>
+          <div class="pill">Date: <strong id="date-pill"></strong></div>
+          <div class="pill">Mood: <em>Dreamy · Confident</em></div>
+        </div>
+
+        <div class="from">— From, <strong>Vikash</strong></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <div class="ring" aria-hidden>
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" aria-hidden>
+          <path d="M12 7c1.66 0 3 1.34 3 3 0 3-3 5-3 5s-3-2-3-5c0-1.66 1.34-3 3-3z" fill="#ff66a3"/>
+        </svg>
+      </div>
+
+      <div class="proposal-msg" id="proposalMsg"></div>
+
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:18px">
+        <button class="btn" id="yesBtn">Yes, forever 💍</button>
+        <button class="ghost" id="noBtn">Tell me more</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Date
+    const dateSpan = document.getElementById('date-pill');
+    const now = new Date();
+    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+    dateSpan.textContent = now.toLocaleDateString('en-GB', options);
+
+    // Messages
+    const fullMessage = `Nidha,\n\nJab bhi main tumhare baare mein sochta hoon, ek si baat dimag mein aati hai — tumhara saath hi ghar hai. Aaj main yeh puchhna chahta hoon — kya tum meri zindagi ki uss best kahaani ka hissa banogi?\n\nMain promise karta hoon: hasenge, seekhenge, aur ek doosre ka dhyaan rakhenge. Chhoti chhoti khushiyan banayenge aur bade sapne saath dekhenge.\n\nKya tum haan kahogi? ❤️`;
+    const preview = "Tumhara saath hi mera ghar hai — kya tum meri zindagi ka hissa banogi?";
+
+    // Elements
+    const openBtn = document.getElementById('openBtn');
+    const previewBtn = document.getElementById('previewBtn');
+    const modal = document.getElementById('modal');
+    const proposalMsg = document.getElementById('proposalMsg');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+
+    previewBtn.addEventListener('click', ()=>{ alert(preview); });
+
+    openBtn.addEventListener('click', ()=>{
+      proposalMsg.textContent = fullMessage;
+      modal.classList.add('show');
+      startConfetti();
+      yesBtn.focus();
+    });
+
+    noBtn.addEventListener('click', ()=>{
+      proposalMsg.textContent = "Koi baat nahi — chal, ek cup chai ho jaye. Jab ready ho, main yahin hoon.\n\n(Keep reading the little notes and memories.)";
+    });
+
+    yesBtn.addEventListener('click', ()=>{
+      proposalMsg.textContent = "She said YES! 💖\n\nNidha — tumne meri duniya roshan kar di. Chal, ab humari naye safar ki shuruaat karte hain.\n\nP.S. Main tumhe ek chhota sa surprise bhejunga :)";
+      burstConfetti(140);
+      pulseRing();
+    });
+
+    // Close modal on outside click / ESC
+    modal.addEventListener('click', (e)=>{ if(e.target === modal) modal.classList.remove('show'); });
+    addEventListener('keydown',(e)=>{ if(e.key === 'Escape') modal.classList.remove('show'); });
+
+    // Confetti — lightweight canvas implementation
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let W, H, confettiPieces = [];
+
+    function setSize(){ W = canvas.width = innerWidth * devicePixelRatio; H = canvas.height = innerHeight * devicePixelRatio; canvas.style.width = innerWidth + 'px'; canvas.style.height = innerHeight + 'px'; }
+    setSize(); addEventListener('resize', setSize);
+
+    function Confetti(){ this.x = Math.random()*W; this.y = Math.random()*H - H; this.w = 6 + Math.random()*8; this.h = 6 + Math.random()*8; this.vx = -1 + Math.random()*2; this.vy = 2 + Math.random()*3; this.r = Math.random()*360; this.color = ['#ff66a3','#ffd166','#8b5cf6','#60a5fa'][Math.floor(Math.random()*4)]; this.tilt = Math.random()*10; }
+    Confetti.prototype.update = function(){ this.x += this.vx * devicePixelRatio; this.y += this.vy * devicePixelRatio; this.r += 3; if(this.y > H + 50) { this.y = -10; this.x = Math.random()*W } }
+    Confetti.prototype.draw = function(){ ctx.save(); ctx.translate(this.x, this.y); ctx.rotate(this.r * Math.PI/180); ctx.fillStyle = this.color; ctx.fillRect(-this.w/2, -this.h/2, this.w, this.h); ctx.restore(); }
+
+    function render(){ ctx.clearRect(0,0,W,H); for(let p of confettiPieces){ p.update(); p.draw(); } requestAnimationFrame(render); }
+    render();
+
+    function startConfetti(){ confettiPieces = []; for(let i=0;i<60;i++) confettiPieces.push(new Confetti()); }
+    function burstConfetti(count=80){ for(let i=0;i<count;i++) confettiPieces.push(new Confetti()); }
+
+    function pulseRing(){ const ring = document.querySelector('.ring'); if(!ring) return; ring.animate([{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:800,iterations:3}); }
+
+    // Optional audio (un-comment and add your file named "song.mp3" beside this HTML if desired)
+    // const audio = new Audio('song.mp3');
+    // openBtn.addEventListener('click', ()=> audio.play());
+
+  </script>
+</body>
+</html>
+
